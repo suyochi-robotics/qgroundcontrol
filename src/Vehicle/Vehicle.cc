@@ -8,6 +8,7 @@
 #include "VehicleDistanceSensorFactGroup.h"
 #include "VehicleEFIFactGroup.h"
 #include "VehicleEstimatorStatusFactGroup.h"
+#include "VehicleFoldableArmFactGroup.h"
 #include "VehicleFlowSensorFactGroup.h"
 #include "VehicleGeneratorFactGroup.h"
 #include "VehicleGPS2FactGroup.h"
@@ -330,6 +331,7 @@ void Vehicle::_commonInit(LinkInterface* link)
     _batteryFactGroupListModel      = new BatteryFactGroupListModel(this);
     _escStatusFactGroupListModel    = new EscStatusFactGroupListModel(this);
     _flowSensorFactGroup            = new VehicleFlowSensorFactGroup(this);
+    _foldableArmFactGroup           = new VehicleFoldableArmFactGroup(this);
 
 
     if (!_offlineEditingVehicle) {
@@ -364,6 +366,7 @@ void Vehicle::_commonInit(LinkInterface* link)
     _addFactGroup(_terrainFactGroup,           _terrainFactGroupName);
     _addFactGroup(_radioStatusFactGroup,       _radioStatusFactGroupName);
     _addFactGroup(_flowSensorFactGroup,        _flowSensorFactGroupName);
+    _addFactGroup(_foldableArmFactGroup,        _foldableArmFactGroupName);
 
     // Add firmware-specific fact groups, if provided
     QMap<QString, FactGroup*>* fwFactGroups = _firmwarePlugin->factGroups();
@@ -431,6 +434,7 @@ FactGroup* Vehicle::efiFactGroup()                  { return _efiFactGroup; }
 FactGroup* Vehicle::rpmFactGroup()                  { return _rpmFactGroup; }
 FactGroup* Vehicle::radioStatusFactGroup()          { return _radioStatusFactGroup; }
 FactGroup* Vehicle::flowSensorFactGroup()           { return _flowSensorFactGroup; }
+FactGroup* Vehicle::foldableArmFactGroup()           { return _foldableArmFactGroup; }
 
 QmlObjectListModel* Vehicle::batteries()            { return _batteryFactGroupListModel; }
 QmlObjectListModel* Vehicle::escs()                 { return _escStatusFactGroupListModel; }

@@ -39,6 +39,7 @@ class VehicleClockFactGroup;
 class VehicleDistanceSensorFactGroup;
 class VehicleEFIFactGroup;
 class VehicleEstimatorStatusFactGroup;
+class VehicleFoldableArmFactGroup;
 class VehicleFlowSensorFactGroup;
 class VehicleGeneratorFactGroup;
 class VehicleGPS2FactGroup;
@@ -251,6 +252,7 @@ public:
     Q_PROPERTY(FactGroup*           generator       READ generatorFactGroup         CONSTANT)
     Q_PROPERTY(FactGroup*           efi             READ efiFactGroup               CONSTANT)
     Q_PROPERTY(FactGroup*           radioStatus     READ radioStatusFactGroup       CONSTANT)
+    Q_PROPERTY(FactGroup*           foldableArms    READ foldableArmFactGroup       CONSTANT)
     Q_PROPERTY(Actuators*           actuators       READ actuators                  CONSTANT)
     Q_PROPERTY(FactGroup*           flowSensor      READ flowSensorFactGroup        CONSTANT)
 
@@ -567,6 +569,7 @@ public:
     FactGroup* radioStatusFactGroup         ();
     FactGroup* rpmFactGroup                 ();
     FactGroup* flowSensorFactGroup          ();
+    FactGroup* foldableArmFactGroup         ();
 
     QmlObjectListModel* batteries           ();
     QmlObjectListModel* escs                ();
@@ -1085,6 +1088,7 @@ public:
     const QString _rpmFactGroupName =                QStringLiteral("rpm");
     const QString _radioStatusFactGroupName =        QStringLiteral("radioStatus");
     const QString _flowSensorFactGroupName =         QStringLiteral("flowSensor");
+    const QString _foldableArmFactGroupName =        QStringLiteral("foldableArms");
 
     VehicleFactGroup*               _vehicleFactGroup;
     VehicleGPSFactGroup*                _gpsFactGroup               = nullptr;
@@ -1106,6 +1110,7 @@ public:
     TerrainFactGroup*                   _terrainFactGroup           = nullptr;
     RadioStatusFactGroup*               _radioStatusFactGroup       = nullptr;
     VehicleFlowSensorFactGroup*         _flowSensorFactGroup        = nullptr;
+    VehicleFoldableArmFactGroup*        _foldableArmFactGroup       = nullptr;
 
     // Live SERVO_OUTPUT_RAW values (microseconds). Indexed 0..15 -> SERVO1..SERVO16.
     QVector<int>                       _servoOutputRawValues = QVector<int>(16, -1);
