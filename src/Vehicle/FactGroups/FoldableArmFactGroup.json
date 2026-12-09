@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "fileType": "FactMetaData",
+    "QGC.MetaData.Facts": [
+        { "name": "flState",       "shortDesc": "Front-left arm state",  "type": "uint8" },
+        { "name": "frState",       "shortDesc": "Front-right arm state", "type": "uint8" },
+        { "name": "rlState",       "shortDesc": "Rear-left arm state",   "type": "uint8" },
+        { "name": "rrState",       "shortDesc": "Rear-right arm state",  "type": "uint8" },
+        { "name": "deployedCount", "shortDesc": "Number of deployed arms", "type": "uint8" },
+        { "name": "allDeployed",   "shortDesc": "All arms deployed", "type": "bool" },
+        { "name": "dataValid",     "shortDesc": "All arm states valid", "type": "bool" },
+        { "name": "inputState",    "shortDesc": "PX4 foldable-arm input state", "type": "uint8" },
+        { "name": "sequence",      "shortDesc": "Foldable-arm status sequence", "type": "uint16" }
+    ]
+}
