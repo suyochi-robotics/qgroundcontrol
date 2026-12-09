@@ -787,15 +787,38 @@ const QVariantList& PX4FirmwarePlugin::toolIndicators(const Vehicle* vehicle)
             }
         }
 
-        // Find the generic battery indicator and replace with the custom one
+        bool armSafetyIndicatorInserted = false;
+
         for (int i=0; i<_toolIndicatorList.size(); i++) {
             if (_toolIndicatorList.at(i).toUrl().toString().contains("BatteryIndicator.qml")) {
                 _toolIndicatorList[i] = QVariant::fromValue(QUrl::fromUserInput("qrc:/PX4/Indicators/PX4BatteryIndicator.qml"));
+                _toolIndicatorList.insert(i + 1, QVariant::fromValue(QUrl::fromUserInput(
+                    "qrc:/qml/QGroundControl/Toolbar/FoldableArmIndicator.qml")));
+                armSafetyIndicatorInserted = true;
                 break;
             }
         }
 
-        _toolIndicatorList.append(QVariant::fromValue(QUrl::fromUserInput("qrc:/qml/QGroundControl/Toolbar/SprayerIndicator.qml")));
+        if (!armSafetyIndicatorInserted) {
+            _toolIndicatorList.append(QVariant::fromValue(QUrl::fromUserInput(
+                "qrc:/qml/QGroundControl/Toolbar/FoldableArmIndicator.qml")));
+        }
+
+        bool sprayerIndicatorInserted = false;
+
+        for (int i=0; i<_toolIndicatorList.size(); i++) {
+            if (_toolIndicatorList.at(i).toUrl().toString().contains("FlowIndicator.qml")) {
+                _toolIndicatorList.insert(i + 1, QVariant::fromValue(QUrl::fromUserInput(
+                    "qrc:/qml/QGroundControl/Toolbar/SprayerIndicator.qml")));
+                sprayerIndicatorInserted = true;
+                break;
+            }
+        }
+
+        if (!sprayerIndicatorInserted) {
+            _toolIndicatorList.append(QVariant::fromValue(QUrl::fromUserInput(
+                "qrc:/qml/QGroundControl/Toolbar/SprayerIndicator.qml")));
+        }
     }
 
     return _toolIndicatorList;

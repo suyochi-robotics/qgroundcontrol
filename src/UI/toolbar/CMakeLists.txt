@@ -24,6 +24,7 @@ qt_add_qml_module(ToolbarModule
         VehicleGPSIndicator.qml
         FlowIndicator.qml
         FlowIndicatorPage.qml
+        FoldableArmIndicator.qml
         DistanceIndicator.qml
         DistanceIndicatorPage.qml
     NO_PLUGIN

@@ -47,6 +47,7 @@
 #include "VehicleWindFactGroup.h"
 #include "GimbalController.h"
 #include "VehicleFlowSensorFactGroup.h"
+#include "VehicleFoldableArmFactGroup.h"
 
 class Actuators;
 class AutoPilotPlugin;
@@ -272,6 +273,7 @@ public:
     Q_PROPERTY(FactGroup*           generator       READ generatorFactGroup         CONSTANT)
     Q_PROPERTY(FactGroup*           efi             READ efiFactGroup               CONSTANT)
     Q_PROPERTY(FactGroup*           flowSensor      READ flowSensorFactGroup        CONSTANT)
+    Q_PROPERTY(FactGroup*           foldableArms    READ foldableArmFactGroup       CONSTANT)
     Q_PROPERTY(QmlObjectListModel*  batteries       READ batteries                  CONSTANT)
     Q_PROPERTY(Actuators*           actuators       READ actuators                  CONSTANT)
     Q_PROPERTY(HealthAndArmingCheckReport* healthAndArmingCheckReport READ healthAndArmingCheckReport CONSTANT)
@@ -614,6 +616,7 @@ public:
     FactGroup* efiFactGroup                 () { return &_efiFactGroup; }
     FactGroup* rpmFactGroup                 () { return &_rpmFactGroup; }
     FactGroup* flowSensorFactGroup          () { return &_flowSensorFactGroup; }
+    FactGroup* foldableArmFactGroup         () { return &_foldableArmFactGroup; }
     QmlObjectListModel* batteries           () { return &_batteryFactGroupListModel; }
 
     MissionManager*                 missionManager      () { return _missionManager; }
@@ -1256,6 +1259,7 @@ private:
     const QString _efiFactGroupName =                QStringLiteral("efi");
     const QString _rpmFactGroupName =                QStringLiteral("rpm");
     const QString _flowSensorFactGroupName =         QStringLiteral("flowSensor");
+    const QString _foldableArmFactGroupName =        QStringLiteral("foldableArms");
 
     VehicleFactGroup*               _vehicleFactGroup;
     VehicleGPSFactGroup             _gpsFactGroup;
@@ -1275,6 +1279,7 @@ private:
     VehicleEFIFactGroup             _efiFactGroup;
     VehicleRPMFactGroup             _rpmFactGroup;
     VehicleFlowSensorFactGroup      _flowSensorFactGroup;
+    VehicleFoldableArmFactGroup     _foldableArmFactGroup;
     TerrainFactGroup                _terrainFactGroup;
     QmlObjectListModel              _batteryFactGroupListModel;
 

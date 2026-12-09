@@ -13,6 +13,7 @@ qt_add_qml_module(FlightDisplayModule
         FlightDisplayViewQtMultimedia.qml
         FlightDisplayViewUVC.qml
         FlightDisplayViewVideo.qml
+        FoldableArmStatusIndicator.qml
         FlyView.qml
         FlyViewAdditionalActionsButton.qml
         FlyViewAdditionalActionsList.qml
