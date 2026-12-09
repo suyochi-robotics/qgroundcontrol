@@ -735,6 +735,23 @@ bool PX4FirmwarePlugin::hasGripper(const Vehicle* vehicle) const
     return false;
 }
 
+const QVariantList &PX4FirmwarePlugin::toolIndicators(const Vehicle *vehicle)
+{
+    if (_toolIndicatorList.isEmpty()) {
+        _toolIndicatorList = FirmwarePlugin::toolIndicators(vehicle);
+
+        for (int i = 0; i < _toolIndicatorList.size(); ++i) {
+            if (_toolIndicatorList.at(i).toUrl().toString().contains("BatteryIndicator.qml")) {
+                _toolIndicatorList.insert(i + 1, QVariant::fromValue(QUrl::fromUserInput(
+                    "qrc:/qml/QGroundControl/Toolbar/FoldableArmIndicator.qml")));
+                break;
+            }
+        }
+    }
+
+    return _toolIndicatorList;
+}
+
 void PX4FirmwarePlugin::updateAvailableFlightModes(FlightModeList &modeList)
 {
     for(auto &mode: modeList){
