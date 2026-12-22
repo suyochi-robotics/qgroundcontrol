@@ -19,6 +19,8 @@ target_sources(${CMAKE_PROJECT_NAME}
         VehicleDistanceSensorFactGroup.h
         VehicleEFIFactGroup.cc
         VehicleEFIFactGroup.h
+        VehicleFoldableArmFactGroup.cc
+        VehicleFoldableArmFactGroup.h
         VehicleEstimatorStatusFactGroup.cc
         VehicleEstimatorStatusFactGroup.h
         VehicleGeneratorFactGroup.cc
@@ -62,6 +64,7 @@ set(JSON_FILES
     LocalPositionFact.json
     EstimatorStatusFactGroup.json
     EFIFact.json
+    FoldableArmFactGroup.json
     FlowSensorFactGroup.json
     BatteryFact.json
     ClockFact.json

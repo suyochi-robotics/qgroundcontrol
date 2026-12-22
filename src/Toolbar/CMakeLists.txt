@@ -13,6 +13,8 @@ qt_add_qml_module(ToolbarModule
         FlightModeMenuIndicator.qml
         FlowIndicator.qml
         FlowIndicatorPage.qml
+        FoldableArmIndicator.qml
+        FoldableArmStatusIndicator.qml
         FlyViewToolBar.qml
         FlyViewToolBarIndicators.qml
         GCSControlIndicator.qml
